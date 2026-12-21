@@ -1,0 +1,525 @@
+ .mis-viajes-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.95fr);
+    gap: 22px;
+    align-items: stretch;
+    padding: 24px 26px;
+    border: 1px solid #d9e2f7;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #eef3ff 0%, #f8faff 55%, #ffffff 100%);
+    box-shadow: 0 16px 34px rgba(81, 112, 255, 0.1);
+}
+
+.mis-viajes-hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.mis-viajes-kicker {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 0.42rem 0.75rem;
+    margin-bottom: 0.9rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #5170ff;
+    border: 1px solid #cfd9fb;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.mis-viajes-lead {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1f2d45;
+}
+
+.mis-viajes-summary {
+    display: grid;
+    gap: 10px;
+    color: #5b6f94;
+    line-height: 1.65;
+    max-width: 780px;
+}
+
+.mis-viajes-hero-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-content: center;
+}
+
+.hero-panel-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 72px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid #d6def7;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1f2d45;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(81, 112, 255, 0.08);
+}
+
+.hero-panel-item i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #eef3ff;
+    color: #5170ff;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* --- Mejora visual caja búsqueda invitado en Mis viajes --- */
+.guest-search-box {
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px rgba(72,104,232,0.10);
+    border: 1.5px solid #e3e8f7;
+    background: #f7f9ff;
+}
+.guest-search-box .card-header {
+    border-radius: 1rem 1rem 0 0;
+    border: none;
+}
+
+.guest-search-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.guest-search-heading span {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+    color: #1f2d45;
+}
+
+.guest-search-heading small {
+    color: #5b6f94;
+    font-size: 0.88rem;
+}
+
+.guest-search-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.guest-search-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.guest-search-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.guest-search-field .input-group {
+    min-height: 48px;
+}
+
+.guest-search-box .card-body {
+    border-radius: 0 0 1rem 1rem;
+    background: #fff;
+}
+.guest-search-box .input-group-text {
+    border-radius: 0.5rem 0 0 0.5rem;
+    border: 1px solid #e3e8f7;
+    background: #f6f8ff;
+}
+.guest-search-box .form-control {
+    border-radius: 0 0.5rem 0.5rem 0;
+    border: 1px solid #e3e8f7;
+    background: #fff;
+    font-size: 1.08rem;
+}
+.guest-search-box .form-label {
+    font-weight: 600;
+    color: #1f2d45;
+}
+.guest-search-box .form-text {
+    color: #6c757d;
+    font-size: 0.93rem;
+    margin-top: 6px;
+    line-height: 1.45;
+}
+.guest-search-box .btn-primary {
+    background: linear-gradient(90deg,#5170ff 0%,#4868e8 100%);
+    border: none;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+.guest-search-box .btn-primary:hover {
+    background: #3f5de8;
+}
+.guest-search-box .btn-outline-secondary {
+    border: 1.5px solid #bfcbe6;
+    color: #4868e8;
+    font-weight: 600;
+}
+.guest-search-box .btn-outline-secondary:hover {
+    background: #f6f8ff;
+    color: #1f2d45;
+}
+
+.guest-search-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid #edf1fb;
+}
+
+.guest-search-actions .btn {
+    min-width: 178px;
+}
+.reservas-tabs {
+    background: #f2f5fb;
+    border: 1px solid #d2dced;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.reservas-tabs .nav-link {
+    width: 100%;
+    border: 1px solid #c7d4ea;
+    background: #ffffff;
+    color: #1f2d45 !important;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 0.65rem 0.8rem;
+    transition: all 0.2s ease;
+}
+
+.reservas-tabs .nav-link:hover {
+    background: #f7f9ff;
+    border-color: #8ea3d8;
+    color: #1a2640 !important;
+}
+
+.reservas-tabs .nav-link.active {
+    background: #4868e8;
+    border-color: #4868e8;
+    color: #ffffff !important;
+    box-shadow: 0 8px 16px rgba(72, 104, 232, 0.28);
+}
+
+.reservas-tabs .nav-link .badge {
+    background-color: #e7eefc !important;
+    color: #2a3f74 !important;
+    border: 1px solid #c9d7f6;
+    font-weight: 700;
+}
+
+.reservas-tabs .nav-link.active .badge {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.38);
+}
+
+#reservasTabsContent {
+    background: #ffffff;
+    border: 1px solid #d6deea;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+#reservasTabsContent .card {
+    border: 1px solid #d9e2ee;
+}
+
+.btn-reserva-info {
+    background-color: #5170ff;
+    border-color: #5170ff;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-reserva-info:hover,
+.btn-reserva-info:focus {
+    background-color: #3f5de8;
+    border-color: #3f5de8;
+    color: #ffffff;
+}
+
+.btn-reserva-check {
+    background-color: #e9f7ef;
+    border-color: #b7e4c7;
+    color: #146c43;
+    font-weight: 600;
+}
+
+.btn-reserva-check:hover,
+.btn-reserva-check:focus {
+    background-color: #d9f0e4;
+    border-color: #95d5b2;
+    color: #0f5132;
+}
+
+.btn-reserva-check:disabled {
+    opacity: 1;
+    background-color: #eef2f9;
+    border-color: #d2dced;
+    color: #5b6f94;
+}
+
+.btn-reserva-cancel {
+    background-color: #ffffff;
+    border-color: #dc3545;
+    color: #b42333;
+    font-weight: 600;
+}
+
+.btn-reserva-cancel:hover,
+.btn-reserva-cancel:focus {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: #ffffff;
+}
+
+#modalEnlaceLocalizador .modal-content,
+#modalEnlaceToken .modal-content {
+    border: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.16);
+}
+
+#modalEnlaceLocalizador .modal-header,
+#modalEnlaceToken .modal-header {
+    border-bottom: 0;
+    background: linear-gradient(180deg, #f6f8ff 0%, #ffffff 100%);
+    padding: 1rem 1.25rem 0.75rem;
+}
+
+#modalEnlaceLocalizador .modal-body,
+#modalEnlaceToken .modal-body {
+    padding: 1.1rem 1.25rem 0.5rem;
+}
+
+#modalEnlaceLocalizador .modal-footer,
+#modalEnlaceToken .modal-footer {
+    border-top: 0;
+    padding: 0.9rem 1.25rem 1.15rem;
+}
+
+.enlace-intro-box {
+    background: #f7f9ff;
+    border: 1px solid #dbe5f5;
+    border-radius: 12px;
+    padding: 0.7rem 0.85rem;
+}
+
+#modalEnlaceLocalizador .form-control,
+#modalEnlaceToken .form-control {
+    border-color: #d5deeb;
+}
+
+.input-localizador-enlace {
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+@media (max-width: 991.98px) {
+    .mis-viajes-hero {
+        grid-template-columns: 1fr;
+        padding: 22px 18px;
+    }
+
+    .mis-viajes-hero-panel {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .guest-search-actions {
+        justify-content: flex-start;
+    }
+
+    .guest-search-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .mis-viajes-hero-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .guest-search-heading {
+        align-items: flex-start;
+    }
+
+    .guest-search-actions .btn {
+        width: 100%;
+    }
+
+    .guest-search-box .form-text {
+        min-height: 0;
+    }
+}
+
+.demo-trip {
+    display: flex;
+    gap: .75rem;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid #3452d4;
+    background: #fff;
+    color: #193783;
+}
+.demo-trip strong { margin-right: auto; }
+.demo-trip .btn { padding: .65rem 1rem; }
+@media (max-width: 575px) {
+    .demo-trip .btn { width: 100%; }
+}
+
+.servicio-reserva {
+    container-type: inline-size;
+    font-variant-numeric: tabular-nums;
+    margin-block: .25rem .5rem;
+}
+
+.servicio-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.servicio-total {
+    padding: .35rem .8rem;
+    border-radius: 999px;
+    background: #f2f6ff;
+    color: #253e78;
+    white-space: nowrap;
+}
+
+.servicio-total strong { margin-left: .25rem; }
+
+.servicio-desglose {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    line-height: 1.5;
+}
+
+.servicio-desglose :is(th, td) {
+    vertical-align: middle;
+    padding: 1rem .9rem;
+    border-bottom: 1px solid #e1e7f1;
+}
+
+.servicio-desglose th { font-weight: 600; color: #253e78; }
+.servicio-desglose th[scope="row"] { overflow-wrap: anywhere; }
+.servicio-desglose thead { background: #f2f6ff; }
+.servicio-desglose thead th { padding-block: .8rem; }
+.equipaje-piezas { display: grid; gap: .4rem; }
+
+@container (max-width: 640px) {
+    .servicio-desglose, .servicio-desglose tbody, .servicio-desglose tr { display: block; }
+    .servicio-desglose thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .servicio-desglose th[scope="row"] { display: block; padding: .8rem; background: #f2f6ff; }
+    .servicio-desglose td {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1.25rem;
+        padding: .85rem .8rem;
+        text-align: right;
+    }
+    .servicio-etiqueta[hidden] { display: block !important; text-align: left; color: #475467; }
+    .servicio-desglose tr + tr { margin-top: 1.25rem; }
+}
+
+[id^="detalleReservaModal"] :is(.modal-header, .modal-body) {
+    padding-inline-start: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.reserva-contenido {
+    flex-grow: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.reserva-icono {
+    flex-shrink: 0;
+}
+
+.ruta-reserva {
+    display: grid;
+    grid-template-columns: fit-content(39%) minmax(1.5rem, 1fr) fit-content(39%);
+    align-items: center;
+    gap: clamp(.5rem, 2vw, 1.5rem);
+    overflow-wrap: anywhere;
+}
+
+.ruta-reserva > div { min-width: 0; }
+
+.ruta-reserva-flecha {
+    position: relative;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+}
+
+.ruta-reserva-flecha::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: .65rem;
+    height: .65rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.pagos-desglose tfoot { background: #f2f6ff; color: #253e78; }
+.pagos-desglose :is(th, td):last-child { width: 1%; }
+
+@container (max-width: 640px) {
+    .pagos-desglose { display: table; }
+    .pagos-desglose tbody { display: table-row-group; }
+    .pagos-desglose tr { display: table-row; }
+    .pagos-desglose :is(th[scope="row"], td) {
+        display: table-cell;
+        background: transparent;
+        padding: .8rem .5rem;
+    }
+}
+
+.reservas-tabs .nav-link, .guest-search-box :is(.btn, .form-control),
+:is(.btn-reserva-info, .btn-reserva-check, .btn-reserva-cancel) {
+    min-height: 44px;
+    align-content: center;
+}
+.reserva-contenido, .guest-search-box, .modal-body { overflow-wrap: anywhere; }
+.reservas-tabs .nav-link:focus-visible { outline: 3px solid #294acb; outline-offset: 2px; }
+@media (max-width: 767.98px) {
+    .reservas-tabs .nav-item { flex-basis: 100%; }
+    .reservas-tabs .nav-link { display: flex; align-items: center; justify-content: space-between; }
+    :is(.btn-reserva-info, .btn-reserva-check, .btn-reserva-cancel) { flex: 1 1 12rem; }
+    .guest-search-box .btn { width: 100%; }
+}

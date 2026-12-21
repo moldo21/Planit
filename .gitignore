@@ -1,0 +1,54 @@
+# Entorno local y credenciales
+.env
+.env.*
+!/.env.example
+/auth.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Bases de datos, volcados y archivos auxiliares de SQLite
+*.sql
+*.sql.gz
+*.sql.zip
+*.sqlite*
+
+# Dependencias y recursos generados
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+
+# Laravel y demo local
+*.log
+/storage/pail
+/storage/demo-config.php
+
+# Pruebas y cobertura
+.phpunit.result.cache
+/.phpunit.cache
+/coverage
+
+# Copias de seguridad y archivos temporales
+*.bak
+*.backup
+*.tmp
+*.swp
+*~
+
+# Editores y entorno de desarrollo
+.phpactor.json
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+Homestead.json
+Homestead.yaml
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini

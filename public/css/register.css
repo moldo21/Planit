@@ -1,0 +1,3 @@
+.card { width: min(100%, 500px); }
+.card .btn-primary { width: 100%; }
+.togglePassword { min-width: 44px; justify-content: center; }

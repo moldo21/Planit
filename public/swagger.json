@@ -1,0 +1,883 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Planit API",
+    "description": "API REST documentada con JWT para autenticación de clientes de Planit.",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Servidor de desarrollo"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Autenticación"
+    },
+    {
+      "name": "Perfil"
+    },
+    {
+      "name": "Vuelos"
+    },
+    {
+      "name": "Reservas"
+    }
+  ],
+  "paths": {
+    "/api/login": {
+      "post": {
+        "summary": "Iniciar sesión y obtener JWT",
+        "tags": [
+          "Autenticación"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "example": "moldo@planit.local"
+                  },
+                  "username": {
+                    "type": "string",
+                    "example": "moldo@planit.local",
+                    "description": "Alias opcional de email para facilitar integración."
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "Usuario123"
+                  }
+                },
+                "required": [
+                  "password"
+                ],
+                "anyOf": [
+                  {
+                    "required": [
+                      "email"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "username"
+                    ]
+                  }
+                ]
+              },
+              "examples": {
+                "login_email": {
+                  "value": {
+                    "email": "moldo@planit.local",
+                    "password": "Usuario123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login correcto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginOk"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credenciales inválidas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiMessage"
+                },
+                "example": {
+                  "message": "Credenciales invalidas."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Cuenta desactivada o no verificada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiMessage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Datos de acceso no válidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Cuenta temporalmente bloqueada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiMessage"
+                },
+                "example": {
+                  "message": "Cuenta temporalmente bloqueada."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Idioma"
+          }
+        ]
+      }
+    },
+    "/api/perfil": {
+      "get": {
+        "summary": "Obtener perfil autenticado",
+        "tags": [
+          "Perfil"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Perfil del usuario autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Idioma"
+          }
+        ]
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "summary": "Cerrar sesión del cliente",
+        "description": "En JWT stateless el servidor no invalida el token; el cliente debe eliminarlo localmente.",
+        "tags": [
+          "Autenticación"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Logout informado correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiMessage"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Idioma"
+          }
+        ]
+      }
+    },
+    "/api/vuelos": {
+      "get": {
+        "summary": "Buscar vuelos en venta con plazas disponibles",
+        "tags": [
+          "Vuelos"
+        ],
+        "responses": {
+          "200": {
+            "description": "Vuelos por fecha prevista o precio Easy ascendente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Vuelo"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Pagina"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Parámetros de consulta no válidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "origen",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "destino",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fecha",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "pasajeros",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 180,
+              "default": 1
+            }
+          },
+          {
+            "name": "orden",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "fecha",
+                "precio"
+              ],
+              "default": "fecha"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Idioma"
+          }
+        ]
+      }
+    },
+    "/api/reservas": {
+      "get": {
+        "summary": "Listar reservas del usuario autenticado",
+        "tags": [
+          "Reservas"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "estado",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "confirmada",
+                "datos_pendientes",
+                "completada",
+                "cancelada_usuario",
+                "cancelada_aerolinea"
+              ]
+            },
+            "description": "Filtro opcional por estado de reserva"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Idioma"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reservas del usuario",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Reserva"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Pagina"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "description": "Filtro no válido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservas/{id}": {
+      "get": {
+        "summary": "Detalle de una reserva del usuario",
+        "tags": [
+          "Reservas"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Idioma"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalle de reserva",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DetalleReserva"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "Reserva de otro usuario",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiMessage"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Reserva no encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiMessage"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Token ausente, expirado o inválido",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiMessage"
+            },
+            "examples": {
+              "missing": {
+                "value": {
+                  "message": "Token requerido."
+                }
+              },
+              "expired": {
+                "value": {
+                  "message": "Token expirado."
+                }
+              },
+              "invalid": {
+                "value": {
+                  "message": "Token inválido."
+                }
+              }
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Acceso denegado por estado de cuenta",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiMessage"
+            },
+            "example": {
+              "message": "Cuenta desactivada."
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "ApiMessage": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "ValidationError": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Datos de acceso no válidos."
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "AuthUser": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "apellidos": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "rol_id": {
+            "type": "integer"
+          },
+          "esta_verificado": {
+            "type": "boolean"
+          },
+          "esta_activo": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LoginOk": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Inicio de sesión correcto."
+          },
+          "token": {
+            "type": "string",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          },
+          "token_type": {
+            "type": "string",
+            "example": "Bearer"
+          },
+          "expires_in": {
+            "type": "integer",
+            "example": 3600
+          },
+          "user": {
+            "$ref": "#/components/schemas/AuthUser"
+          }
+        }
+      },
+      "ProfileResponse": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/AuthUser"
+          }
+        }
+      },
+      "Vuelo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "origen": {
+            "type": "string",
+            "nullable": true
+          },
+          "destino": {
+            "type": "string",
+            "nullable": true
+          },
+          "fecha_salida": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fecha_llegada": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "duracion_minutos": {
+            "type": "integer",
+            "nullable": true
+          },
+          "estado": {
+            "type": "string"
+          },
+          "asientos_disponibles": {
+            "type": "integer"
+          },
+          "tipo_tarifa": {
+            "type": "string",
+            "nullable": true
+          },
+          "precio": {
+            "type": "number",
+            "description": "Easy por persona, con ofertas vigentes"
+          },
+          "precio_comfort": {
+            "type": "number",
+            "description": "Comfort por persona"
+          },
+          "moneda": {
+            "type": "string",
+            "enum": [
+              "EUR"
+            ]
+          }
+        }
+      },
+      "Reserva": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "localizador": {
+            "type": "string"
+          },
+          "origen": {
+            "type": "string"
+          },
+          "destino": {
+            "type": "string"
+          },
+          "fecha_salida": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fecha_llegada": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "plan_tarifa": {
+            "type": "string"
+          },
+          "checkin_estado": {
+            "type": "string"
+          },
+          "tarjetas_emitidas": {
+            "type": "boolean"
+          },
+          "checkin_disponible_ahora": {
+            "type": "boolean"
+          },
+          "salida_prevista": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "llegada_prevista": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "duracion_minutos": {
+            "type": "integer"
+          },
+          "estado_vuelo": {
+            "type": "string",
+            "nullable": true
+          },
+          "tarjetas_disponibles": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Pagina": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "per_page": {
+            "type": "integer"
+          },
+          "last_page": {
+            "type": "integer"
+          }
+        }
+      },
+      "Equipaje": {
+        "type": "object",
+        "properties": {
+          "total_piezas": {
+            "type": "integer"
+          },
+          "cabina": {
+            "type": "object",
+            "description": "Peso en kg como clave y cantidad como valor. Vacío si no hay piezas.",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "incluido": {
+            "type": "object",
+            "description": "Peso en kg como clave y cantidad como valor. Vacío si no hay piezas.",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "compra": {
+            "type": "object",
+            "description": "Peso en kg como clave y cantidad como valor. Vacío si no hay piezas.",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "checkin": {
+            "type": "object",
+            "description": "Peso en kg como clave y cantidad como valor. Vacío si no hay piezas.",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "Pasajero": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "apellidos": {
+            "type": "string"
+          },
+          "equipaje": {
+            "$ref": "#/components/schemas/Equipaje"
+          },
+          "asiento": {
+            "type": "object",
+            "properties": {
+              "codigo": {
+                "type": "string"
+              },
+              "tipo": {
+                "type": "string"
+              },
+              "asignacion": {
+                "type": "string",
+                "nullable": true
+              },
+              "coste_adicional": {
+                "type": "number",
+                "nullable": true
+              }
+            },
+            "nullable": true
+          }
+        }
+      },
+      "DetalleReserva": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Reserva"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "precio_total": {
+                "type": "number",
+                "nullable": true,
+                "description": "Compra más extras de check-in completados, antes de reembolsos."
+              },
+              "moneda": {
+                "type": "string",
+                "enum": [
+                  "EUR"
+                ]
+              },
+              "equipaje": {
+                "$ref": "#/components/schemas/Equipaje"
+              },
+              "equipaje_sin_asignar": {
+                "$ref": "#/components/schemas/Equipaje"
+              },
+              "pasajeros": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Pasajero"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "parameters": {
+      "Idioma": {
+        "in": "header",
+        "name": "Accept-Language",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "es",
+            "en"
+          ],
+          "default": "es"
+        }
+      }
+    }
+  }
+}

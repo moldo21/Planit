@@ -1,0 +1,36 @@
+Planit — Licencia de uso para evaluación y aprendizaje
+© 2026 Andrei David Moldovan. Todos los derechos no concedidos expresamente quedan reservados.
+
+1. Alcance
+
+Esta licencia se aplica al código, la documentación y los demás materiales
+originales de Planit sobre los que el autor tiene derechos. Las dependencias,
+imágenes y demás recursos de terceros se rigen por sus respectivas licencias.
+Se deben conservar los avisos de autoría y licencia correspondientes.
+
+2. Usos permitidos
+
+El autor concede a cualquier persona u organización un permiso gratuito,
+no exclusivo e intransferible para consultar, descargar, copiar, instalar,
+configurar y ejecutar Planit en un entorno local con estos fines:
+
+- Estudio y aprendizaje personal.
+- Evaluación técnica del proyecto, incluidas las pruebas automatizadas.
+- Evaluación del trabajo del autor en procesos de selección, también por
+  parte de empresas y profesionales de contratación.
+
+Se permiten los ajustes locales necesarios para instalar y probar el proyecto.
+Las copias deben conservar esta licencia y el aviso de autoría.
+
+3. Usos que requieren autorización
+
+Sin autorización previa y por escrito de Andrei David Moldovan, no se permite
+redistribuir ni publicar copias de Planit, ofrecerlo como servicio, explotarlo
+comercialmente, incorporarlo a otros productos ni crear obras derivadas fuera
+de los ajustes locales permitidos en el apartado anterior.
+
+4. Otros derechos
+
+Estas condiciones no limitan los usos permitidos por la legislación aplicable
+ni los derechos concedidos en virtud de las condiciones de GitHub, incluida
+la creación de forks dentro de la plataforma cuando corresponda.

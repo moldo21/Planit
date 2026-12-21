@@ -1,0 +1,377 @@
+.checkin-shell {
+    --ck-primary: #4563e5;
+    --ck-primary-soft: #f5f8ff;
+    --ck-primary-soft-2: #e8eeff;
+    --ck-border: #e8ebf3;
+    --ck-surface: #ffffff;
+    --ck-text: #1f2937;
+}
+
+.checkin-shell {
+    color: var(--ck-text);
+}
+
+.checkin-hero {
+    background: linear-gradient(135deg, #f8faff 0%, #eef3ff 100%);
+    border: 1px solid #dbe3ff;
+    border-radius: 16px;
+    padding: 1rem 1.1rem;
+    box-shadow: 0 10px 28px rgba(69, 99, 229, 0.08);
+}
+
+.checkin-route-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.checkin-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #dbe3ff;
+    background: #fff;
+    color: #2f3f92;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+#form-checkin {
+    background: var(--ck-surface);
+    border: 1px solid var(--ck-border);
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 10px 28px rgba(17, 24, 39, 0.06);
+}
+
+.wizard-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.wizard-step {
+    border: 1px solid #dbe3ff;
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #4563e5;
+    background: #f5f8ff;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.wizard-step.activo {
+    background: #4563e5;
+    color: #fff;
+    border-color: #4563e5;
+    box-shadow: 0 8px 18px rgba(69, 99, 229, 0.28);
+}
+
+.wizard-step.completado {
+    background: #ecfdf3;
+    color: #166534;
+    border-color: #86efac;
+}
+
+.wizard-panel {
+    display: none;
+}
+
+.wizard-panel.activo {
+    display: block;
+}
+
+.pasajero-card {
+    border: 1px solid #e8ebf3;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(17, 24, 39, 0.04);
+}
+
+.mapa-pasajero {
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+}
+
+.selector-pasajero-btn {
+    border-width: 1px;
+    border-color: #c8d5ff;
+    transition: all 0.18s ease;
+}
+
+.selector-pasajero-btn:hover {
+    transform: translateY(-1px);
+}
+
+.selector-pasajero-btn.activo {
+    background: #e8eeff;
+    border-color: #4563e5;
+    color: #1f3db6;
+    box-shadow: inset 0 0 0 1px #a7bbff;
+}
+
+.asiento-avion-wrapper {
+    overflow-y: auto;
+    max-height: 460px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: linear-gradient(180deg, #fbfcff 0%, #f4f7ff 100%);
+    display: flex;
+    justify-content: center;
+}
+
+.asiento-grid {
+    display: grid;
+    grid-template-columns: 1.1rem repeat(3, minmax(0, 1fr)) 5% repeat(3, minmax(0, 1fr));
+    gap: 4px 1%;
+    width: min(100%, 320px);
+}
+
+.asiento-col-header {
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #52617a;
+    padding-bottom: 2px;
+    letter-spacing: 0.05em;
+}
+
+.asiento-row-num {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: 0.64rem;
+    color: #52617a;
+    padding-right: 3px;
+    line-height: 1;
+}
+
+.asiento-btn {
+    width: 100%;
+    height: 36px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    border-radius: 5px;
+    border: 2px solid #d1d5db;
+    background: #f9fafb;
+    color: #374151;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    user-select: none;
+    padding: 0;
+    line-height: 1;
+    box-shadow: 0 1px 0 rgba(17, 24, 39, 0.04);
+}
+
+.asiento-btn:hover:not(.ocupado, .seleccionado) {
+    background: #eff6ff;
+    border-color: #5170ff;
+    color: #5170ff;
+}
+
+.asiento-btn.seleccionado {
+    background: #5170ff;
+    border-color: #5170ff;
+    color: #fff;
+}
+
+.asiento-btn.ocupado {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #991b1b;
+    cursor: not-allowed;
+}
+
+.wizard-actions {
+    margin-top: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.wizard-actions .btn {
+    min-width: 130px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.wizard-panel .alert {
+    border-radius: 12px;
+}
+
+.table-responsive {
+    border: 1px solid #e8ebf3;
+    border-radius: 10px;
+}
+
+#resumen-pasajeros ul {
+    padding-left: 1rem;
+}
+
+.asiento-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.asiento-leyenda-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: #4b5563;
+}
+
+.asiento-leyenda-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+}
+
+.asiento-leyenda-dot.libre {
+    background: #f9fafb;
+    border-color: #d1d5db;
+}
+
+.asiento-leyenda-dot.seleccionado {
+    background: #5170ff;
+    border-color: #5170ff;
+}
+
+.asiento-leyenda-dot.ocupado {
+    background: #fee2e2;
+    border-color: #fca5a5;
+}
+
+.asiento-leyenda-dot.tipo-planit_plus {
+    background: #fef3c7;
+    border-color: #fbbf24;
+}
+
+.asiento-leyenda-dot.tipo-planit_one {
+    background: #dbeafe;
+    border-color: #60a5fa;
+}
+
+.asiento-leyenda-dot.tipo-planit_space {
+    background: #d1fae5;
+    border-color: #34d399;
+}
+
+/* Seat type border tints (libre only — override default border) */
+.asiento-btn:not(.ocupado, .seleccionado).tipo-planit_plus {
+    border-color: #fbbf24;
+    background: #fffbeb;
+}
+
+.asiento-btn:not(.ocupado, .seleccionado).tipo-planit_one {
+    border-color: #60a5fa;
+    background: #eff6ff;
+}
+
+.asiento-btn:not(.ocupado, .seleccionado).tipo-planit_space {
+    border-color: #34d399;
+    background: #ecfdf5;
+}
+
+@media (max-width: 767.98px) {
+    .wizard-steps { display: flex; flex-wrap: wrap; gap: .375rem; }
+    .wizard-step { flex: 1 1 28%; padding: .5rem .25rem; }
+    .wizard-step.activo { box-shadow: none; }
+}
+
+@media (max-width: 575.98px) {
+    #form-checkin {
+        padding: 0.8rem;
+        border-radius: 14px;
+    }
+
+    .checkin-hero {
+        padding: 0.9rem;
+    }
+
+    .wizard-actions .btn {
+        min-width: 112px;
+    }
+
+    .asiento-avion-wrapper {
+        max-height: min(390px, 60vh);
+        padding: .375rem;
+    }
+}
+
+.equipaje-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.equipaje-card, .equipaje-resumen {
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+}
+
+.equipaje-extra {
+    padding: .85rem 1rem;
+    gap: .75rem;
+    color: #2f3f92;
+    background: var(--ck-primary-soft);
+    border-radius: 12px;
+}
+
+.equipaje-contador {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    color: var(--ck-text);
+    font-weight: 700;
+}
+
+.equipaje-contador output { min-width: 2ch; text-align: center; }
+
+.equipaje-contador button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--ck-primary);
+    border-radius: 10px;
+    background: white;
+    color: #2f3f92;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.equipaje-contador button:enabled:hover { background: var(--ck-primary-soft-2); }
+.equipaje-contador button:focus-visible { outline: 3px solid #2f3f92; outline-offset: 2px; }
+.equipaje-contador button:disabled { opacity: .4; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .equipaje-contador button { transition: transform 150ms ease-out; }
+    .equipaje-contador button:enabled:active { transform: scale(.96); }
+}
+
+@media (max-width: 575px) {
+    .equipaje-extra { padding: .75rem; }
+    .equipaje-contador { width: 100%; justify-content: space-between; }
+    .equipaje-card .equipaje-fila > strong { max-width: 100%; }
+}
+
+.asiento-col-header { position: sticky; top: 0; z-index: 1; background: #f7f9ff; }
+.asiento-btn:focus-visible { outline: 2px solid #132b75; outline-offset: 1px; }
+.wizard-actions { gap: .625rem; flex-wrap: wrap; }
+.checkin-shell :is(.btn, .form-select, .form-control) { min-height: 44px; align-content: center; }
+.checkin-shell :is(.badge, .checkin-chip) { white-space: normal; line-height: 1.4; }
+@media (max-width: 575.98px) {
+    .wizard-actions .btn { flex: 1 1 auto; }
+    .checkin-shell .mapa-pasajero > .card-body { padding: .625rem; }
+}

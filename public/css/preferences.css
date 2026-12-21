@@ -1,0 +1,23 @@
+.planit-header .preference-button {
+    font-size: .875rem;
+    letter-spacing: .03em;
+}
+
+.planit-header .dropdown-item[aria-current] {
+    color: #294acb;
+    background: #edf1ff;
+    font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .planit-header .preference-button:active { transform: scale(.96); }
+}
+
+@media (max-width: 575.98px) {
+    .planit-header .preference-button { padding-inline: .375rem; }
+    .planit-header #language-toggle + .dropdown-menu {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+}

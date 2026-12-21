@@ -1,0 +1,30 @@
+body {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 1rem;
+    background: #f1f5fc;
+    color: #172851;
+}
+.card {
+    width: min(100%, 450px);
+    margin: auto;
+    padding: clamp(1.25rem, 5vw, 2.25rem);
+    border: 1px solid #dce3f1;
+    border-radius: 18px;
+    box-shadow: 0 2px 5px #142c5c08, 0 18px 48px #142c5c12;
+    overflow-wrap: anywhere;
+}
+.card a { color: #294acb; text-underline-offset: .2em; }
+.card a.btn { color: var(--bs-btn-color); }
+.card a.btn:hover { color: var(--bs-btn-hover-color); }
+.register-link, .login-link { margin-top: 1rem; font-size: .925rem; }
+.card .btn { max-width: 100%; border-radius: .625rem; }
+.card :focus-visible { outline: 2px solid #294acb; outline-offset: 2px; }
+.card .form-label { font-weight: 600; font-size: .925rem; }
+.card :is(.form-control, .btn, .input-group-text) { min-height: 46px; }
+.card .btn-primary { background: #3452d4; border-color: #3452d4; font-weight: 600; }
+.card .btn-primary:hover { background: #233fab; }
+.demo-login { border-block: 1px solid #dce3f1; padding-block: 1rem; }
+.demo-login small { display: block; margin-top: .6rem; color: #485876; line-height: 1.45; }
+#loginForm > .d-flex { flex-wrap: wrap; gap: .75rem; }
